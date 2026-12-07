@@ -186,7 +186,7 @@
     <section id="work" aria-labelledby="work-h">
       <div class="wrap">
         <h2 id="work-h">Selected work</h2>
-        <p class="section-intro">Three projects I can show end to end. Personal training and course data stays private.</p>
+        <p class="section-intro">Four projects I can show end to end. Personal training and course data stays private.</p>
 
         <!-- Case 3 -->
         <article class="case" aria-labelledby="c3">
@@ -283,6 +283,39 @@
             </figure>
           </div>
           <p class="links"><a href="https://github.com/TalYanai/gymlog">Source code on GitHub</a></p>
+        </article>
+
+        <!-- Case 4 -->
+        <article class="case" aria-labelledby="c4">
+          <div class="case-head">
+            <h3 id="c4">STI War Room — four specialist agents in one shared meeting room</h3>
+            <span class="tag">Multi-agent · RAG · Claude API · FastAPI · Claude Code</span>
+          </div>
+          <div class="case-grid">
+            <dl class="facts">
+              <div><dt>Problem</dt><dd>One question usually needs several angles (people, project, brand, design), and separate chats do not see each other's answers. I wanted one room where specialists answer together, each with only the knowledge and files it should have.</dd></div>
+              <div><dt>What I built</dt><dd>A local web app where the user and four agents (HR, project management, brand strategy, visual design) share one thread. Every agent answers the same message; then each adds at most one short reaction addressed to one teammate, and the round ends. The interface is a meeting room: a table with the user at the head, the agents around it, and files dropped onto the table. Alon answers from a local vector store of course transcripts. Noa and Lior work from a read-only brand book. Lior also uses a design reference the app generates with Claude web search, and any link the search did not return is removed in code. An <code>@mention</code> limits an uploaded file to one agent, and Lior reviews images, PDF pages and PPTX slides as images. The app also has an API cost meter, a free local refresh kept apart from the paid research update, and a meeting summary with decisions and an owner per task. I specified the behaviour and built it with Claude Code.</dd></div>
+              <div><dt>Evidence</dt><dd>Checked end to end by hand against the live APIs. All four agents answer, each reaction is addressed to the right teammate, a file sent to one agent was not visible to the others, the brand book was unchanged after the runs, and the generated reference kept only URLs the search returned.</dd></div>
+              <div><dt>Limits</dt><dd>Single user, local only, no login. No automated tests and no CI. The interface and prompts are in Hebrew. Each answer costs API credit, and the cost meter is an estimate. My course materials and brand book are not in the repository.</dd></div>
+            </dl>
+            <figure class="diagram" tabindex="0">
+              <svg viewBox="0 0 520 250" role="img" aria-labelledby="d4t d4d">
+                <title id="d4t">STI War Room message flow</title>
+                <desc id="d4d">A user message with optional files goes to four agents, Dana, Alon, Noa and Lior, who all answer. Each then adds at most one reaction addressed to one teammate. Each agent has its own knowledge and file access.</desc>
+                <rect class="box" x="8" y="20" width="120" height="58" rx="3"/><text class="lbl" x="68" y="46" text-anchor="middle">You</text><text class="sub" x="68" y="64" text-anchor="middle">message + files</text>
+                <rect class="box" x="200" y="20" width="130" height="58" rx="3"/><text class="lbl" x="265" y="46" text-anchor="middle">Four agents answer</text><text class="sub" x="265" y="64" text-anchor="middle">Dana · Alon · Noa · Lior</text>
+                <rect class="box" x="400" y="20" width="112" height="58" rx="3"/><text class="lbl" x="456" y="46" text-anchor="middle">One reaction</text><text class="sub" x="456" y="64" text-anchor="middle">to one teammate</text>
+                <path class="arr" d="M128 49 H196"/><path class="arr" d="M330 49 H396"/>
+                <text class="lbl" x="8" y="125">What each agent gets</text>
+                <text class="sub" x="8" y="148">• Alon: RAG over course transcripts (local Chroma)</text>
+                <text class="sub" x="8" y="168">• Noa and Lior: brand book, read-only</text>
+                <text class="sub" x="8" y="188">• Lior: design reference from web search, links checked</text>
+                <text class="sub" x="8" y="208">• @mention: a file goes to one agent only</text>
+              </svg>
+              <figcaption>One thread, scoped knowledge, one reaction round.</figcaption>
+            </figure>
+          </div>
+          <p class="links"><a href="https://github.com/TalYanai/sti-war-room">Source code on GitHub</a></p>
         </article>
 
       </div>
@@ -624,6 +657,7 @@
                 <tr><th scope="row">Personal assistant</th><td>An orchestrator calls four specialised agents (sports, market data, fitness, calendar) and Claude composes one morning brief.</td><td>Chat questions are routed by a keyword list, not by a model.</td><td>Code reviewed</td></tr>
                 <tr><th scope="row">Agent Builder</th><td>An orchestrator and six agents, wired on a visual canvas.</td><td>A Claude classifier returns one word (capped at ten tokens) to choose the agent, with a general fallback.</td><td>Code reviewed</td></tr>
                 <tr><th scope="row">PartyPlanner</th><td>Two single-purpose agents in sequence: a Designer, then a Sender.</td><td>The Sender runs at temperature 0 with two scoped email tools. Validation runs before any model call.</td><td>Workflow export</td></tr>
+                <tr><th scope="row">STI War Room</th><td>Four specialist agents answer the same message in one thread; each then adds at most one reaction to one teammate.</td><td>Each agent gets only its own knowledge and the files addressed to it. The reaction round is capped at one, and the brand book is read-only.</td><td>Checked by hand, live APIs</td></tr>
                 <tr><th scope="row">Community assistant</th><td>Intent-based dialog with structured JSON output for Make to act on.</td><td>One question at a time, no invented data, hard and soft escalation to a person.</td><td>Documented prototype</td></tr>
                 <tr><th scope="row">TYFitness and Moodle MCP</th><td>Tools exposed to a model through MCP.</td><td>Read-only tool allow-lists (three tools for Garmin, eight for Moodle) and token scrubbing.</td><td>Running, live check</td></tr>
               </tbody>
@@ -762,7 +796,7 @@
         <table class="skills" style="margin-top:20px">
           <tbody>
             <tr><th scope="row">Product and process</th><td>Problem definition, process mapping, specifications and acceptance checks, prioritisation, stakeholder coordination. <span class="seen">Seen in the community-organisation automation, PartyPlanner and my own tools.</span></td></tr>
-            <tr><th scope="row">AI assistants and agents</th><td>Claude API and tool use, Model Context Protocol, agent design with scoped tools and escalation rules, Claude Code. <span class="seen">Seen in the Moodle assistant, the community assistant and the agent patterns above.</span></td></tr>
+            <tr><th scope="row">AI assistants and agents</th><td>Claude API and tool use, Model Context Protocol, multi-agent design with scoped knowledge, tools and escalation rules, RAG, Claude Code. <span class="seen">Seen in the Moodle assistant, STI War Room, the community assistant and the agent patterns above.</span></td></tr>
             <tr><th scope="row">Automation</th><td>n8n, Make, webhooks, Monday.com, FastBots. <span class="seen">Seen in PartyPlanner and the community-organisation work.</span></td></tr>
             <tr><th scope="row">Data</th><td>SQL (SQL Server, PostgreSQL), ERD design, Power BI and DAX. <span class="seen">Seen in the databases course and the Garmin pipeline.</span></td></tr>
             <tr><th scope="row">Building and checking</th><td>AI coding assistants, Git and GitHub, automated tests and data checks; Java from university coursework. <span class="seen">Seen in TYFitness and GymLog.</span></td></tr>
