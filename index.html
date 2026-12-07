@@ -3,8 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tal Yanai — Information Systems student designing AI tools and automations</title>
-  <meta name="description" content="Tal Yanai, Information Systems Management student at Ben-Gurion University. I design AI assistants and automations around real user problems, build them with low-code tools and AI coding assistants, and check them with tests and data.">
+  <title>Tal Yanai — Information Systems student · Data & Product</title>
+  <meta name="description" content="Information Systems Management student at Ben-Gurion University looking for a student position in product or project management, or data analytics.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://talyanai.github.io/">
+  <meta property="og:title" content="Tal Yanai — Information Systems student · Data & Product">
+  <meta property="og:description" content="Information Systems Management student at Ben-Gurion University looking for a student position in product or project management, or data analytics.">
+  <meta property="og:image" content="https://talyanai.github.io/screenshots/moodle_home.png">
   <meta name="theme-color" content="#fafaf7">
 
   <style>
@@ -152,12 +157,17 @@
     @media (max-width: 640px) { table.compare, table.compare thead, table.compare tbody, table.compare tr { display: table; } table.compare tr { display: table-row; } table.compare th, table.compare td { display: table-cell; width: auto; } table.compare thead { display: table-header-group; } table.compare tbody { display: table-row-group; } }
     footer { border-top: 1px solid var(--rule); padding: 36px 0 56px; color: var(--muted); font-size: 15px; }
     footer a { color: var(--accent); }
+  
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 36px; align-items: center; }
+    .hero-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+    .hero-shot figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .shots img { height: auto; }
+    ul.more { padding-left: 20px; max-width: 52rem; }
+    ul.more li + li { margin-top: 10px; }
   </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <defs><marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1b1b19"/></marker></defs>
-  </svg>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="site">
@@ -166,7 +176,6 @@
       <nav aria-label="Primary">
         <ul>
           <li><a href="#work">Selected work</a></li>
-          <li><a href="#automation">Automation</a></li>
           <li><a href="#more">More projects</a></li>
           <li><a href="#experience">Experience</a></li>
           <li><a href="#skills">Skills</a></li>
@@ -178,507 +187,91 @@
 
   <main id="main">
     <section class="hero" id="top">
-      <div class="wrap">
-        <p class="eyebrow">Be'er Sheva, Israel · Ben-Gurion University</p>
-        <h1>Information Systems student who designs AI tools and automations around real user problems.</h1>
-        <p class="lede" style="margin-top:20px">I start from the user and the process: what the problem is, what the system should decide, and where a person must stay in the loop. I specify the solution and build it with low-code tools (n8n, Make) and AI coding assistants such as Claude Code, then check it with tests and data. The work below is personal, academic and volunteer; for each project I say what is verified and where the limits are.</p>
-        <p class="lede" style="margin-top:12px">I am looking for a student position in AI product and implementation, automation, or technical product and project work.</p>
-        <div class="actions">
-          <a class="btn primary" href="#work">See selected work</a>
-          <a class="btn" href="#contact">Contact</a>
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Be'er Sheva, Israel · Ben-Gurion University</p>
+          <h1>Information Systems student working across data, product and AI automation.</h1>
+          <p class="lede" style="margin-top:20px">I am looking for a student position in product or project management, or data analytics. I start from the user and the process, then build with SQL, low-code tools and AI coding assistants, and check the result.</p>
+          <div class="actions">
+            <a class="btn primary" href="Tal_Yanai_CV.pdf" download>Download CV</a>
+            <a class="btn" href="#work">See projects</a>
+            <a class="btn" href="#contact">Contact</a>
+          </div>
         </div>
+        <figure class="hero-shot"><a href="#bgu"><img src="screenshots/moodle_home.png" width="1200" height="759" alt="BGU Manager home screen with late and upcoming assignments and today's classes."></a><figcaption>BGU Manager, one of my projects (demo data).</figcaption></figure>
       </div>
     </section>
 
     <section id="work" aria-labelledby="work-h">
       <div class="wrap">
         <h2 id="work-h">Selected work</h2>
-        <p class="section-intro">Four projects I can show end to end. Personal training and course data stays private.</p>
-
-        <!-- Case 3 -->
-        <article class="case" aria-labelledby="c3">
+        <article class="case" aria-labelledby="bgu">
           <div class="case-head">
-            <h3 id="c3">A study app and an AI assistant over my university's Moodle</h3>
-            <span class="tag">Applied AI · Model Context Protocol · Python desktop app</span>
+            <h3 id="bgu">BGU Manager — one place for university deadlines and course material</h3>
+            <span class="tag">Product · Python · Model Context Protocol · built with Claude Code</span>
           </div>
           <div class="case-grid">
             <dl class="facts">
-              <div><dt>Problem</dt><dd>Deadlines, quizzes, recordings and announcements are spread across many course pages, Moodle does not show which submissions are really complete, and after reserve duty it is hard to see what I missed. I wanted one place to see it all, and an assistant that can read it without being able to change anything.</dd></div>
-              <div><dt>What I built</dt><dd>A local MCP server over the Moodle web-services API with eight read-only tools, registered in Claude Code. On the same read layer, BGU Manager, a Hebrew desktop app. It shows:<ul><li>what is due and what changed since my last visit;</li><li>real submission status;</li><li>a semester Gantt;</li><li>recordings;</li><li>exams and my timetable;</li><li>make-up work after reserve duty.</li></ul>A study agent writes summaries and practice questions from the course files only. A per-user installer packages it for another student, with in-app sign-in and Windows deadline reminders.</dd></div>
-              <div><dt>Safeguards</dt><dd>A closed allowlist of 12 Moodle read functions. The access token sits in Windows Credential Manager and is kept out of the interface, any output and the logs. The one write path, assignment submission, is off by default. When it is on, each submission asks for confirmation in a native Windows dialog. The edition for other students leaves submission out entirely.</dd></div>
-              <div><dt>Evidence</dt><dd>I use it for my own courses this semester, and 49 offline tests cover the safety rules and the data handling.</dd></div>
-              <div><dt>Limits</dt><dd>Windows only and written for my university's Moodle. It depends on a token the university can reset. The recordings list depends on parsing a Moodle page. No CI.</dd></div>
+              <div><dt>Problem</dt><dd>Deadlines, recordings and announcements are spread across many course pages, and after reserve duty it is hard to see what was missed.</dd></div>
+              <div><dt>What I built</dt><dd>A read-only MCP server over my university's Moodle, then a Hebrew desktop app on the same layer: real submission status, a semester Gantt, recordings, exams, make-up work and a study agent that works from course files only.</dd></div>
+              <div><dt>Users and checks</dt><dd>5 students use it. 49 offline tests cover the safety rules and data handling. Submitting an assignment is the only write action; it is off by default and left out of the edition for other students.</dd></div>
+              <div><dt>Limits</dt><dd>Windows only, written for one university's Moodle, and no CI.</dd></div>
             </dl>
-            <figure class="diagram" tabindex="0">
-              <svg viewBox="0 0 520 250" role="img" aria-labelledby="d3t d3d">
-                <title id="d3t">Moodle MCP server</title>
-                <desc id="d3d">Claude Code calls a local MCP server, which reads the Moodle web-services API using a token held in Windows Credential Manager.</desc>
-                <rect class="box" x="8" y="20" width="130" height="64" rx="3"/><text class="lbl" x="73" y="48" text-anchor="middle">Claude Code</text><text class="sub" x="73" y="66" text-anchor="middle">MCP client</text>
-                <rect class="box" x="190" y="20" width="150" height="64" rx="3"/><text class="lbl" x="265" y="48" text-anchor="middle">MCP server (local)</text><text class="sub" x="265" y="66" text-anchor="middle">8 read-only tools</text>
-                <rect class="box" x="392" y="20" width="120" height="64" rx="3"/><text class="lbl" x="452" y="48" text-anchor="middle">Moodle API</text><text class="sub" x="452" y="66" text-anchor="middle">web services</text>
-                <path class="arr" d="M138 52 H186"/><path class="arr" d="M340 52 H388"/>
-                <rect class="store" x="190" y="130" width="150" height="56" rx="3"/><text class="lbl" x="265" y="155" text-anchor="middle">Credential Manager</text><text class="sub" x="265" y="173" text-anchor="middle">token kept out of code</text>
-                <path class="arr" d="M265 130 V88"/>
-                <text class="sub" x="8" y="222">Throttled, IDs validated, token scrubbed from output.</text>
-              </svg>
-              <figcaption>Scoped, read-only tool surface with secret hygiene.</figcaption>
-            </figure>
           </div>
           <div class="shots">
-            <figure><a href="screenshots/moodle_home.png"><img src="screenshots/moodle_home.png" width="1200" height="759" loading="lazy" alt="BGU Manager home screen: late items that can still be submitted, what is due in the next three days, and today's classes."></a><figcaption>Home: what is late, what is due soon, today's classes.</figcaption></figure>
-            <figure><a href="screenshots/moodle_assignments.png"><img src="screenshots/moodle_assignments.png" width="1200" height="759" loading="lazy" alt="Assignments grouped by course, each with its Moodle submission status and an open-in-Moodle button."></a><figcaption>Assignments with real submission status.</figcaption></figure>
-            <figure><a href="screenshots/moodle_gantt.png"><img src="screenshots/moodle_gantt.png" width="1200" height="759" loading="lazy" alt="Semester Gantt chart with one row per course, showing assignments, quizzes and exams against the academic calendar."></a><figcaption>Semester Gantt against the academic calendar.</figcaption></figure>
-            <figure><a href="screenshots/moodle_agent.png"><img src="screenshots/moodle_agent.png" width="1200" height="759" loading="lazy" alt="Study agent screen with options for a file summary, practice questions, a topic explanation and an exam review plan."></a><figcaption>Study agent that works from course files only.</figcaption></figure>
+            <figure><a href="screenshots/moodle_assignments.png"><img src="screenshots/moodle_assignments.png" width="1200" height="759" loading="lazy" alt="Assignments grouped by course, each with its Moodle submission status."></a><figcaption>Assignments with real submission status.</figcaption></figure>
+            <figure><a href="screenshots/moodle_gantt.png"><img src="screenshots/moodle_gantt.png" width="1200" height="759" loading="lazy" alt="Semester Gantt chart with one row per course."></a><figcaption>Semester Gantt against the academic calendar.</figcaption></figure>
           </div>
-          <p class="shots-note">Screenshots use made-up demo data, not my real courses or grades. The interface is in Hebrew.</p>
+          <p class="shots-note">Screenshots use made-up demo data. The interface is in Hebrew.</p>
           <p class="links"><a href="https://github.com/TalYanai/bgu-moodle-mcp">Source code on GitHub</a></p>
         </article>
-        <!-- Case 1 -->
-        <article class="case" aria-labelledby="c1">
+        <article class="case" aria-labelledby="fynd">
           <div class="case-head">
-            <h3 id="c1">TYFitness — a training dashboard whose numbers I can check</h3>
-            <span class="tag">Product · data checks · MCP · Cloudflare</span>
+            <h3 id="fynd">FYND (STI) — AI skills assessment for the Israeli Employment Service</h3>
+            <span class="tag">Team lead, team of 4 · in progress · student challenge with the Ministry of Economy</span>
           </div>
           <div class="case-grid">
             <dl class="facts">
-              <div><dt>Problem</dt><dd>Garmin's own apps do not combine my running, strength and race goals in one place, and I wanted numbers I could trust.</dd></div>
-              <div><dt>What I built</dt><dd>A single-user dashboard that combines my running, strength and race goals. A scripted refresh pulls workouts from Garmin through a read-only connection limited to three tools, builds the dataset, and recomputes the key figures independently as a check before publishing. Manual records and targets are stored separately, so a refresh never overwrites them. I specified the behaviour and the checks and built it with AI coding assistants.</dd></div>
-              <div><dt>Operations</dt><dd>The data is behind a password with a lockout after five wrong attempts. The refresh runs as one command and on a weekly schedule.</dd></div>
-              <div><dt>Evidence</dt><dd>Live on Cloudflare Workers, with the data endpoints returning 401 without a login. The verify script recomputes monthly and weekly counts, record times and goal progress from the raw files, and all checks pass.</dd></div>
-              <div><dt>Limits</dt><dd>One user, no unit-test suite beyond the verify script, no CI, and it depends on a third-party Garmin MCP server. The live app is private because it holds personal health data.</dd></div>
+              <div><dt>Problem</dt><dd>Job seekers need to know where their AI skills stand and which training would close the gaps.</dd></div>
+              <div><dt>Design</dt><dd>The candidate uploads a CV and takes an adaptive, LLM-led assessment. The output is a profile of strengths and gaps, with course recommendations from the Employment Service's course database.</dd></div>
+              <div><dt>My role</dt><dd>I lead the team and own the problem definition and the five-stage plan, from diagnosis model to deployment.</dd></div>
+              <div><dt>War Room</dt><dd>As part of this work I built a local web app where four specialist agents (HR, project management, brand, design) answer in one shared thread, each with only its own knowledge and files.</dd></div>
+              <div><dt>Limits</dt><dd>FYND is still in design. War Room is single-user, local and has no automated tests.</dd></div>
             </dl>
-            <figure class="diagram" tabindex="0">
-              <svg viewBox="0 0 520 250" role="img" aria-labelledby="d1t d1d">
-                <title id="d1t">TYFitness data flow</title>
-                <desc id="d1d">Garmin Connect is read by a read-only MCP pull, then a build step and an independent verify step produce data.json, which is deployed to a Cloudflare Worker serving a gated single-page app. Manual records are stored in Cloudflare KV.</desc>
-                <rect class="box" x="8" y="20" width="120" height="58" rx="3"/><text class="lbl" x="68" y="46" text-anchor="middle">Garmin Connect</text><text class="sub" x="68" y="64" text-anchor="middle">source data</text>
-                <rect class="box" x="200" y="20" width="130" height="58" rx="3"/><text class="lbl" x="265" y="46" text-anchor="middle">Read-only pull</text><text class="sub" x="265" y="64" text-anchor="middle">MCP · 3 tools allowed</text>
-                <rect class="box" x="400" y="20" width="112" height="58" rx="3"/><text class="lbl" x="456" y="46" text-anchor="middle">Build + verify</text><text class="sub" x="456" y="64" text-anchor="middle">independent check</text>
-                <path class="arr" d="M128 49 H196"/><path class="arr" d="M330 49 H396"/>
-                <path class="arr" d="M456 78 V120 H330"/>
-                <rect class="box" x="200" y="100" width="130" height="58" rx="3"/><text class="lbl" x="265" y="126" text-anchor="middle">Cloudflare Worker</text><text class="sub" x="265" y="144" text-anchor="middle">gated single-page app</text>
-                <rect class="store" x="200" y="190" width="130" height="46" rx="3"/><text class="lbl" x="265" y="217" text-anchor="middle">KV: manual records</text>
-                <path class="arr" d="M265 190 V162"/>
-                <text class="sub" x="344" y="180">refresh never overwrites</text>
-              </svg>
-              <figcaption>Data flow from pull to gated deploy.</figcaption>
-            </figure>
           </div>
+          <div class="shots">
+            <figure><a href="screenshots/war_room.png"><img src="screenshots/war_room.png" loading="lazy" alt="War Room: a meeting-room screen with four agents around a table."></a><figcaption>War Room: four agents, one thread.</figcaption></figure>
+          </div>
+          <p class="links"><a href="https://github.com/TalYanai/sti-war-room">War Room source on GitHub</a></p>
         </article>
-
-        <!-- Case 2 -->
-        <article class="case" aria-labelledby="c2">
+        <article class="case" aria-labelledby="community">
           <div class="case-head">
-            <h3 id="c2">GymLog V2 — a workout log that works without a signal</h3>
-            <span class="tag">Product · offline-first · Cloudflare · open source</span>
+            <h3 id="community">Sign-up automation and assistant for a community organisation</h3>
+            <span class="tag">Make · Monday.com · FastBots · volunteer work</span>
           </div>
           <div class="case-grid">
             <dl class="facts">
-              <div><dt>Problem</dt><dd>Workout apps lose entries without a signal in the gym, and I wanted to import my own Garmin history and keep the data in my hands.</dd></div>
-              <div><dt>What I built</dt><dd>A progressive web app that works offline and keeps its data on the device behind a validated schema. A small sync service keeps copies consistent: changes are versioned, retried requests are safe, conflicts are reported and deletions are kept as markers. It also imports Garmin history and has backup and restore with integrity checks. I specified the behaviour and built it with AI coding assistants; the tests check it.</dd></div>
-              <div><dt>Evidence</dt><dd>91 automated tests pass in under two seconds. They cover sync authentication, conflicts, concurrency, tombstones and paging. A deploy script checks the token, runs the tests, builds and verifies. The app has no runtime dependencies.</dd></div>
-              <div><dt>Limits</dt><dd>Single user with one shared bearer token, not per-user accounts. No CI workflow yet. The sync tests run against a D1 test helper rather than a live D1. The interface is in Hebrew.</dd></div>
+              <div><dt>Problem</dt><dd>Sign-ups, duplicate checks and reminders were handled by hand on top of the organisation's boards.</dd></div>
+              <div><dt>What I built</dt><dd>Seven Make scenarios (147 modules) from a six-scenario specification, and a chat-assistant prototype with intents, one question at a time and escalation to a person.</dd></div>
+              <div><dt>Limits</dt><dd>Two specified scenarios were not built, and I have no production usage data.</dd></div>
             </dl>
-            <figure class="diagram" tabindex="0">
-              <svg viewBox="0 0 520 250" role="img" aria-labelledby="d2t d2d">
-                <title id="d2t">GymLog sync architecture</title>
-                <desc id="d2d">A local-first progressive web app stores validated state in the browser and syncs through a Cloudflare Worker API to a D1 database holding an append-only operation log.</desc>
-                <rect class="box" x="8" y="20" width="150" height="70" rx="3"/><text class="lbl" x="83" y="48" text-anchor="middle">Offline-first PWA</text><text class="sub" x="83" y="67" text-anchor="middle">validated local state</text>
-                <rect class="box" x="190" y="20" width="140" height="70" rx="3"/><text class="lbl" x="260" y="48" text-anchor="middle">Worker sync API</text><text class="sub" x="260" y="67" text-anchor="middle">token-gated</text>
-                <rect class="store" x="362" y="20" width="150" height="70" rx="3"/><text class="lbl" x="437" y="48" text-anchor="middle">D1 database</text><text class="sub" x="437" y="67" text-anchor="middle">append-only op log</text>
-                <path class="arr" d="M158 55 H186"/><path class="arr" d="M330 55 H358"/>
-                <text class="lbl" x="8" y="135">Sync rules</text>
-                <text class="sub" x="8" y="158">• versioned changes, unique per type, id and version</text>
-                <text class="sub" x="8" y="178">• repeated requests are safe (operation id)</text>
-                <text class="sub" x="8" y="198">• conflicts are returned, deletes are tombstones</text>
-                <text class="sub" x="8" y="218">• 101 tests, deploy script with checks</text>
-              </svg>
-              <figcaption>Offline-first client, versioned sync, D1 log.</figcaption>
-            </figure>
           </div>
-          <p class="links"><a href="https://github.com/TalYanai/gymlog">Source code on GitHub</a></p>
-        </article>
-
-        <!-- Case 4 -->
-        <article class="case" aria-labelledby="c4">
-          <div class="case-head">
-            <h3 id="c4">STI War Room — four specialist agents in one shared meeting room</h3>
-            <span class="tag">Multi-agent · RAG · Claude API · FastAPI · Claude Code</span>
-          </div>
-          <div class="case-grid">
-            <dl class="facts">
-              <div><dt>Problem</dt><dd>One question usually needs several angles (people, project, brand, design), and separate chats do not see each other's answers. I wanted one room where specialists answer together, each with only the knowledge and files it should have.</dd></div>
-              <div><dt>What I built</dt><dd>A local web app where the user and four agents (HR, project management, brand strategy, visual design) share one thread. Every agent answers the same message; then each adds at most one short reaction addressed to one teammate, and the round ends. The interface is a meeting room: a table with the user at the head, the agents around it, and files dropped onto the table. Alon answers from a local vector store of course transcripts. Noa and Lior work from a read-only brand book. Lior also uses a design reference the app generates with Claude web search, and any link the search did not return is removed in code. An <code>@mention</code> limits an uploaded file to one agent, and Lior reviews images, PDF pages and PPTX slides as images. The app also has an API cost meter, a free local refresh kept apart from the paid research update, and a meeting summary with decisions and an owner per task. I specified the behaviour and built it with Claude Code.</dd></div>
-              <div><dt>Evidence</dt><dd>Checked end to end by hand against the live APIs. All four agents answer, each reaction is addressed to the right teammate, a file sent to one agent was not visible to the others, the brand book was unchanged after the runs, and the generated reference kept only URLs the search returned.</dd></div>
-              <div><dt>Limits</dt><dd>Single user, local only, no login. No automated tests and no CI. The interface and prompts are in Hebrew. Each answer costs API credit, and the cost meter is an estimate. My course materials and brand book are not in the repository.</dd></div>
-            </dl>
-            <figure class="diagram" tabindex="0">
-              <svg viewBox="0 0 520 250" role="img" aria-labelledby="d4t d4d">
-                <title id="d4t">STI War Room message flow</title>
-                <desc id="d4d">A user message with optional files goes to four agents, Dana, Alon, Noa and Lior, who all answer. Each then adds at most one reaction addressed to one teammate. Each agent has its own knowledge and file access.</desc>
-                <rect class="box" x="8" y="20" width="120" height="58" rx="3"/><text class="lbl" x="68" y="46" text-anchor="middle">You</text><text class="sub" x="68" y="64" text-anchor="middle">message + files</text>
-                <rect class="box" x="200" y="20" width="130" height="58" rx="3"/><text class="lbl" x="265" y="46" text-anchor="middle">Four agents answer</text><text class="sub" x="265" y="64" text-anchor="middle">Dana · Alon · Noa · Lior</text>
-                <rect class="box" x="400" y="20" width="112" height="58" rx="3"/><text class="lbl" x="456" y="46" text-anchor="middle">One reaction</text><text class="sub" x="456" y="64" text-anchor="middle">to one teammate</text>
-                <path class="arr" d="M128 49 H196"/><path class="arr" d="M330 49 H396"/>
-                <text class="lbl" x="8" y="125">What each agent gets</text>
-                <text class="sub" x="8" y="148">• Alon: RAG over course transcripts (local Chroma)</text>
-                <text class="sub" x="8" y="168">• Noa and Lior: brand book, read-only</text>
-                <text class="sub" x="8" y="188">• Lior: design reference from web search, links checked</text>
-                <text class="sub" x="8" y="208">• @mention: a file goes to one agent only</text>
-              </svg>
-              <figcaption>One thread, scoped knowledge, one reaction round.</figcaption>
-            </figure>
-          </div>
-          <p class="links"><a href="https://github.com/TalYanai/sti-war-room">Source code on GitHub</a></p>
-        </article>
-
-      </div>
-    </section>
-
-        <section id="automation" aria-labelledby="auto-h">
-      <div class="wrap">
-        <h2 id="auto-h">Automation and agents</h2>
-        <p class="section-intro">Workflow automation in n8n and Make, and how I structure agents. Diagrams are redrawn from my own exports with names, IDs and personal data removed. Where something was not verified or has known flaws, I say so.</p>
-
-        <article class="case" id="automation-n8n" aria-labelledby="a1">
-          <div class="case-head">
-            <h3 id="a1">n8n — PartyPlanner AI: a two-agent invitation workflow</h3>
-            <span class="tag">n8n · Claude Sonnet · Gmail · university group project</span>
-          </div>
-          <dl class="facts">
-            <div><dt>Context</dt><dd>A university team project. Teammates built the web front end that collects the party details. My part was the n8n automation and agent layer.</dd></div>
-            <div><dt>How it works</dt><dd>A webhook receives the party data, a code node cleans the inputs, and a validation step checks the required fields before any model is called. A Designer agent drafts the invitation wording, a template service renders the image, and a Sender agent with two scoped Gmail tools sends the invitation to guests and, separately, the shopping list and task checklist to the organiser only. Failed validation emails the organiser or returns HTTP 400, and an error trigger alerts an admin.</dd></div>
-            <div><dt>Iteration</dt><dd>I exported 13 versions between 8 and 14 June 2026. The workflow moved from one prompt-driven agent to two single-purpose agents, and the deterministic image step moved out of the model into a plain node.</dd></div>
-            <div><dt>Known limits</dt><dd>From a static review of the final export: the Designer's output is not wired into the image step, validation in practice checks only the organiser's email, the fallback branch is fragile, and the in-workflow error trigger is probably inert. There is no run history, so I do not call this production.</dd></div>
-          </dl>
-          <details class="flow">
-            <summary>Show the workflow diagram</summary>
-            <figure class="diagram" tabindex="0">
-              <svg focusable="false" viewBox="0 0 520 620" xmlns="http://www.w3.org/2000/svg" role="img">
-<title>PartyPlanner AI workflow</title>
-<desc>Top-to-bottom flow: webhook, input cleaning, validation, a Designer agent, an image render step, a Sender agent with two Gmail tools, and a success response. Failed validation goes to an organizer check, then a fallback e-mail or an HTTP 400. An error trigger alerts an admin by e-mail.</desc>
-<rect class="box" x="40" y="10" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="31" text-anchor="middle">Webhook: party data</text>
-<text class="sub" x="170" y="48" text-anchor="middle">POST from front end</text>
-<path class="arr" d="M170 56 V78"/>
-<rect class="box" x="40" y="78" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="99" text-anchor="middle">Code: clean inputs</text>
-<text class="sub" x="170" y="116" text-anchor="middle">sanitise, format lists</text>
-<path class="arr" d="M170 124 V146"/>
-<rect class="box" x="40" y="146" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="167" text-anchor="middle">IF: input valid?</text>
-<text class="sub" x="170" y="184" text-anchor="middle">name and organizer set</text>
-<path class="arr" d="M170 192 V214"/>
-<rect class="box" x="40" y="214" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="235" text-anchor="middle">Agent 1: Designer</text>
-<text class="sub" x="170" y="252" text-anchor="middle">Claude Sonnet 4.5, temp 0.7</text>
-<path class="arr" d="M170 260 V282"/>
-<rect class="store" x="40" y="282" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="303" text-anchor="middle">Templated: render image</text>
-<text class="sub" x="170" y="320" text-anchor="middle">external image service</text>
-<path class="arr" d="M170 328 V350"/>
-<rect class="box" x="40" y="350" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="371" text-anchor="middle">Set: keep image link</text>
-<text class="sub" x="170" y="388" text-anchor="middle">carry fields forward</text>
-<path class="arr" d="M170 396 V418"/>
-<rect class="box" x="40" y="418" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="439" text-anchor="middle">Agent 2: Sender</text>
-<text class="sub" x="170" y="456" text-anchor="middle">Claude Sonnet 4.5, temp 0</text>
-<path class="arr" d="M300 441 H335"/>
-<rect class="store" x="335" y="418" width="165" height="46" rx="8"/>
-<text class="lbl" x="417" y="439" text-anchor="middle">2 Gmail tools</text>
-<text class="sub" x="417" y="456" text-anchor="middle">guests / organizer</text>
-<path class="arr" d="M170 464 V486"/>
-<rect class="box" x="40" y="486" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="507" text-anchor="middle">Respond 200: success</text>
-<text class="sub" x="170" y="524" text-anchor="middle">JSON status: done</text>
-<path class="arr" d="M300 169 H335"/>
-<rect class="box" x="335" y="146" width="165" height="46" rx="8"/>
-<text class="lbl" x="417" y="167" text-anchor="middle">IF: organizer mail?</text>
-<text class="sub" x="417" y="184" text-anchor="middle">invalid input path</text>
-<path class="arr" d="M417 192 V214"/>
-<rect class="store" x="335" y="214" width="165" height="46" rx="8"/>
-<text class="lbl" x="417" y="235" text-anchor="middle">Gmail: data missing</text>
-<text class="sub" x="417" y="252" text-anchor="middle">asks to resubmit</text>
-<path class="arr" d="M417 260 V282"/>
-<rect class="box" x="335" y="282" width="165" height="46" rx="8"/>
-<text class="lbl" x="417" y="303" text-anchor="middle">Respond 400</text>
-<text class="sub" x="417" y="320" text-anchor="middle">no organizer mail</text>
-<rect class="box" x="335" y="486" width="165" height="46" rx="8"/>
-<text class="lbl" x="417" y="507" text-anchor="middle">Error Trigger</text>
-<text class="sub" x="417" y="524" text-anchor="middle">on workflow error</text>
-<path class="arr" d="M417 532 V554"/>
-<rect class="store" x="335" y="554" width="165" height="46" rx="8"/>
-<text class="lbl" x="417" y="575" text-anchor="middle">Gmail: alert admin</text>
-<text class="sub" x="417" y="592" text-anchor="middle">id, error, time</text>
-</svg>
-              <figcaption>Final version of the workflow, simplified.</figcaption>
-            </figure>
-          </details>
-          <p class="links"><a href="https://github.com/TalYanai/n8n">Workflow documentation on GitHub</a></p>
-        </article>
-
-        <article class="case" aria-labelledby="a2">
-          <div class="case-head">
-            <h3 id="a2">n8n — Telegram intake for the Garmin pipeline</h3>
-            <span class="tag">n8n · Telegram · FastAPI</span>
-          </div>
-          <dl class="facts">
-            <div><dt>What it does</dt><dd>An eight-node workflow receives a Garmin CSV sent to a Telegram bot, passes it to a FastAPI service, and returns the reply. Claude parsing and the PostgreSQL storage happen in the FastAPI service, not in n8n.</dd></div>
-            <div><dt>Limits</dt><dd>No error path or retries, and the bot token is interpolated into request URLs. No run logs were kept.</dd></div>
-          </dl>
-          <details class="flow">
-            <summary>Show the workflow diagram</summary>
-            <figure class="diagram" tabindex="0">
-              <svg focusable="false" viewBox="0 0 520 490" xmlns="http://www.w3.org/2000/svg" role="img">
-<title>Garmin CSV to Telegram pipeline</title>
-<desc>Top-to-bottom flow of an 8-node n8n workflow: a Telegram message arrives, a CSV check routes non-CSV files to a rejection reply, CSV files are fetched from Telegram, sent to a FastAPI analyzer that uses Claude and PostgreSQL, and a Hebrew summary is built and sent back.</desc>
-<rect class="box" x="40" y="10" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="31" text-anchor="middle">Telegram trigger</text>
-<text class="sub" x="170" y="48" text-anchor="middle">new chat message</text>
-<path class="arr" d="M170 56 V78"/>
-<rect class="box" x="40" y="78" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="99" text-anchor="middle">IF: is it a CSV?</text>
-<text class="sub" x="170" y="116" text-anchor="middle">file name ends in .csv</text>
-<path class="arr" d="M300 101 H335"/>
-<rect class="box" x="335" y="78" width="165" height="46" rx="8"/>
-<text class="lbl" x="417" y="99" text-anchor="middle">Telegram: reject</text>
-<text class="sub" x="417" y="116" text-anchor="middle">asks for a CSV</text>
-<path class="arr" d="M170 124 V146"/>
-<rect class="box" x="40" y="146" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="167" text-anchor="middle">HTTP: get file info</text>
-<text class="sub" x="170" y="184" text-anchor="middle">Telegram Bot API</text>
-<path class="arr" d="M170 192 V214"/>
-<rect class="box" x="40" y="214" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="235" text-anchor="middle">HTTP: download CSV</text>
-<text class="sub" x="170" y="252" text-anchor="middle">file content as text</text>
-<path class="arr" d="M170 260 V282"/>
-<rect class="box" x="40" y="282" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="303" text-anchor="middle">HTTP: analyze and save</text>
-<text class="sub" x="170" y="320" text-anchor="middle">POST to internal service</text>
-<path class="arr" d="M300 305 H335"/>
-<rect class="store" x="335" y="282" width="165" height="46" rx="8"/>
-<text class="lbl" x="417" y="303" text-anchor="middle">FastAPI service</text>
-<text class="sub" x="417" y="320" text-anchor="middle">Claude + PostgreSQL</text>
-<path class="arr" d="M170 328 V350"/>
-<rect class="box" x="40" y="350" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="371" text-anchor="middle">Code: build message</text>
-<text class="sub" x="170" y="388" text-anchor="middle">Hebrew summary text</text>
-<path class="arr" d="M170 396 V418"/>
-<rect class="box" x="40" y="418" width="260" height="46" rx="8"/>
-<text class="lbl" x="170" y="439" text-anchor="middle">Telegram: confirm</text>
-<text class="sub" x="170" y="456" text-anchor="middle">summary to same chat</text>
-</svg>
-              <figcaption>Intake workflow, simplified.</figcaption>
-            </figure>
-          </details>
-          <p class="links"><a href="https://github.com/TalYanai/n8n">Workflow documentation on GitHub</a></p>
-        </article>
-
-        <article class="case" id="automation-make" aria-labelledby="a3">
-          <div class="case-head">
-            <h3 id="a3">Make — sign-up automation and an AI assistant for a community organisation</h3>
-            <span class="tag">Make · Monday.com · FastBots · WhatsApp</span>
-          </div>
-          <dl class="facts">
-            <div><dt>Problem</dt><dd>A community organisation that runs small neighbourhood meetings handled sign-ups, duplicate checks, reminders and host recruitment by hand on top of its Monday.com boards. I worked from a specification of six scenarios: open meeting, waitlist, host recruitment, personal commitment, post-meeting follow-up and risky leads.</dd></div>
-            <div><dt>What I built</dt><dd>Seven Make scenarios, 147 modules in total, all event-driven. They cover host and attendee sign-up intake, a board-triggered messaging scenario, a 57-module duplicate check, a button that counts group members per category, and two scenarios that connect the boards to the assistant. Four scenarios use retry handlers, and one writes failures to a spreadsheet.</dd></div>
-            <div><dt>The assistant</dt><dd>A WhatsApp-style assistant prototyped in FastBots with a written instruction set. It detects one of five intents, asks one question at a time, replies in the user's language, and returns structured output for Make to process. Host recruitment has two pass-or-fail gate questions and a nine-question scoring form. It holds no event data of its own: real details arrive only as named commands from Make. A risk policy escalates credential requests and prompt-injection attempts to a person at once, and gives softer signals one warning first.</dd></div>
-            <div><dt>Status</dt><dd>The scenarios exist as complete exported blueprints. Whether they ran in production, and for how long, is not verified, and I have no usage numbers. Two of the six specified scenarios (personal commitment and post-meeting follow-up) have no scenario. The assistant is a documented prototype.</dd></div>
-            <div><dt>Privacy</dt><dd>No organisation, people, boards or links are named here.</dd></div>
-          </dl>
-          <details class="flow">
-            <summary>Show three of the flow diagrams</summary>
-            <figure class="diagram" tabindex="0">
-              <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 490" role="img">
-  <title>Registration intake flow</title>
-  <desc>A form submission arrives by webhook, is classified, and logged to a spreadsheet. It then splits into an attendee path and a host path, and both write to a registrations board.</desc>
-  <path class="arr" d="M260 70 L260 90"/>
-  <path class="arr" d="M260 140 L260 160"/>
-  <path class="arr" d="M260 210 L260 235 L135 235 L135 270"/>
-  <path class="arr" d="M260 210 L260 235 L385 235 L385 270"/>
-  <path class="arr" d="M135 320 L135 345"/>
-  <path class="arr" d="M385 320 L385 345"/>
-  <path class="arr" d="M385 395 L385 420"/>
-  <rect class="box" x="130" y="20" width="260" height="50" rx="6"/>
-  <text class="lbl" x="260" y="42" text-anchor="middle">Form submission</text>
-  <text class="sub" x="260" y="59" text-anchor="middle">instant webhook</text>
-  <rect class="box" x="130" y="90" width="260" height="50" rx="6"/>
-  <text class="lbl" x="260" y="112" text-anchor="middle">Classify type</text>
-  <text class="sub" x="260" y="129" text-anchor="middle">4 cases + default</text>
-  <rect class="store" x="130" y="160" width="260" height="50" rx="6"/>
-  <text class="lbl" x="260" y="182" text-anchor="middle">Log row in sheet</text>
-  <text class="sub" x="260" y="199" text-anchor="middle">spreadsheet</text>
-  <rect class="box" x="20" y="270" width="230" height="50" rx="6"/>
-  <text class="lbl" x="135" y="292" text-anchor="middle">Tab missing?</text>
-  <text class="sub" x="135" y="309" text-anchor="middle">copy template, retry</text>
-  <rect class="store" x="20" y="345" width="230" height="50" rx="6"/>
-  <text class="lbl" x="135" y="367" text-anchor="middle">Create board item</text>
-  <text class="sub" x="135" y="384" text-anchor="middle">registrations board</text>
-  <rect class="box" x="270" y="270" width="230" height="50" rx="6"/>
-  <text class="lbl" x="385" y="292" text-anchor="middle">Check existing leads</text>
-  <text class="sub" x="385" y="309" text-anchor="middle">phone normalised</text>
-  <rect class="box" x="270" y="345" width="230" height="50" rx="6"/>
-  <text class="lbl" x="385" y="367" text-anchor="middle">New or existing?</text>
-  <text class="sub" x="385" y="384" text-anchor="middle">two branches</text>
-  <rect class="store" x="270" y="420" width="230" height="50" rx="6"/>
-  <text class="lbl" x="385" y="442" text-anchor="middle">Create item, log result</text>
-  <text class="sub" x="385" y="459" text-anchor="middle">board + sheet</text>
-  <text class="sub" x="135" y="258" text-anchor="middle">Attendee path</text>
-  <text class="sub" x="385" y="258" text-anchor="middle">Host path</text>
-</svg>
-              <figcaption>Sign-up intake, generalised.</figcaption>
-            </figure>
-            <figure class="diagram" tabindex="0">
-              <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 410" role="img">
-  <title>Duplicate check flow</title>
-  <desc>A new registration triggers four lookups on a board, a count of matches, then a status update and notes on the old and new items.</desc>
-  <path class="arr" d="M260 66 L260 90"/>
-  <path class="arr" d="M260 136 L260 152 L69 152 L69 170"/>
-  <path class="arr" d="M260 136 L260 152 L197 152 L197 170"/>
-  <path class="arr" d="M260 136 L260 152 L325 152 L325 170"/>
-  <path class="arr" d="M260 136 L260 152 L453 152 L453 170"/>
-  <path class="arr" d="M69 216 L69 238 L260 238 L260 260"/>
-  <path class="arr" d="M197 216 L197 238 L260 238 L260 260"/>
-  <path class="arr" d="M325 216 L325 238 L260 238 L260 260"/>
-  <path class="arr" d="M453 216 L453 238 L260 238 L260 260"/>
-  <path class="arr" d="M260 306 L260 323 L135 323 L135 340"/>
-  <path class="arr" d="M260 306 L260 323 L385 323 L385 340"/>
-  <rect class="store" x="110" y="20" width="300" height="46" rx="6"/>
-  <text class="lbl" x="260" y="40" text-anchor="middle">New registration</text>
-  <text class="sub" x="260" y="57" text-anchor="middle">board webhook</text>
-  <rect class="box" x="110" y="90" width="300" height="46" rx="6"/>
-  <text class="lbl" x="260" y="110" text-anchor="middle">Wait 10 seconds</text>
-  <text class="sub" x="260" y="127" text-anchor="middle">read item and phone</text>
-  <rect class="box" x="10" y="170" width="118" height="46" rx="6"/>
-  <text class="lbl" x="69" y="190" text-anchor="middle">Lookup 1</text>
-  <text class="sub" x="69" y="207" text-anchor="middle">board query</text>
-  <rect class="box" x="138" y="170" width="118" height="46" rx="6"/>
-  <text class="lbl" x="197" y="190" text-anchor="middle">Lookup 2</text>
-  <text class="sub" x="197" y="207" text-anchor="middle">board query</text>
-  <rect class="box" x="266" y="170" width="118" height="46" rx="6"/>
-  <text class="lbl" x="325" y="190" text-anchor="middle">Lookup 3</text>
-  <text class="sub" x="325" y="207" text-anchor="middle">board query</text>
-  <rect class="box" x="394" y="170" width="118" height="46" rx="6"/>
-  <text class="lbl" x="453" y="190" text-anchor="middle">Lookup 4</text>
-  <text class="sub" x="453" y="207" text-anchor="middle">board query</text>
-  <rect class="box" x="110" y="260" width="300" height="46" rx="6"/>
-  <text class="lbl" x="260" y="280" text-anchor="middle">Count matches</text>
-  <text class="sub" x="260" y="297" text-anchor="middle">filter on count</text>
-  <rect class="store" x="20" y="340" width="230" height="50" rx="6"/>
-  <text class="lbl" x="135" y="362" text-anchor="middle">Update status</text>
-  <text class="sub" x="135" y="379" text-anchor="middle">board item</text>
-  <rect class="store" x="270" y="340" width="230" height="50" rx="6"/>
-  <text class="lbl" x="385" y="362" text-anchor="middle">Add note</text>
-  <text class="sub" x="385" y="379" text-anchor="middle">old and new item</text>
-</svg>
-              <figcaption>Duplicate check, generalised.</figcaption>
-            </figure>
-            <figure class="diagram" tabindex="0">
-              <svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 466" role="img">
-  <title>Assistant dialogue logic</title>
-  <desc>The assistant detects an intent, then follows a join, waitlist, scored host intake or escalation path and returns structured output.</desc>
-  <path class="arr" d="M260 66 L260 90 L69 90 L69 110"/>
-  <path class="arr" d="M260 66 L260 90 L199 90 L199 110"/>
-  <path class="arr" d="M260 66 L260 90 L329 90 L329 110"/>
-  <path class="arr" d="M260 66 L260 90 L455 90 L455 110"/>
-  <path class="arr" d="M69 156 L69 190"/>
-  <path class="arr" d="M329 156 L329 190"/>
-  <path class="arr" d="M329 236 L329 260"/>
-  <path class="arr" d="M329 306 L329 330"/>
-  <path class="arr" d="M329 376 L329 400"/>
-  <path class="arr" d="M455 156 L455 190"/>
-  <path class="arr" d="M258 133 L270 133"/>
-  <rect class="box" x="110" y="20" width="300" height="46" rx="6"/>
-  <text class="lbl" x="260" y="40" text-anchor="middle">Detect intent</text>
-  <text class="sub" x="260" y="57" text-anchor="middle">A, B, C, F, human</text>
-  <rect class="box" x="10" y="110" width="118" height="46" rx="6"/>
-  <text class="lbl" x="69" y="130" text-anchor="middle">A Join</text>
-  <text class="sub" x="69" y="147" text-anchor="middle">contact, region</text>
-  <rect class="box" x="140" y="110" width="118" height="46" rx="6"/>
-  <text class="lbl" x="199" y="130" text-anchor="middle">B Waitlist</text>
-  <text class="sub" x="199" y="147" text-anchor="middle">offer hosting</text>
-  <rect class="box" x="270" y="110" width="118" height="46" rx="6"/>
-  <text class="lbl" x="329" y="130" text-anchor="middle">C Host</text>
-  <text class="sub" x="329" y="147" text-anchor="middle">intake</text>
-  <rect class="box" x="400" y="110" width="110" height="46" rx="6"/>
-  <text class="lbl" x="455" y="130" text-anchor="middle">F Escalate</text>
-  <text class="sub" x="455" y="147" text-anchor="middle">risk flags</text>
-  <rect class="box" x="10" y="190" width="118" height="46" rx="6"/>
-  <text class="lbl" x="69" y="210" text-anchor="middle">Wait</text>
-  <text class="sub" x="69" y="227" text-anchor="middle">system command</text>
-  <rect class="box" x="270" y="190" width="118" height="46" rx="6"/>
-  <text class="lbl" x="329" y="210" text-anchor="middle">Gate</text>
-  <text class="sub" x="329" y="227" text-anchor="middle">2 questions</text>
-  <rect class="box" x="270" y="260" width="118" height="46" rx="6"/>
-  <text class="lbl" x="329" y="280" text-anchor="middle">Score</text>
-  <text class="sub" x="329" y="297" text-anchor="middle">9 questions</text>
-  <rect class="box" x="270" y="330" width="118" height="46" rx="6"/>
-  <text class="lbl" x="329" y="350" text-anchor="middle">Photos</text>
-  <text class="sub" x="329" y="367" text-anchor="middle">3 to 5</text>
-  <rect class="store" x="270" y="400" width="118" height="46" rx="6"/>
-  <text class="lbl" x="329" y="420" text-anchor="middle">JSON</text>
-  <text class="sub" x="329" y="437" text-anchor="middle">to Make</text>
-  <rect class="box" x="400" y="190" width="110" height="46" rx="6"/>
-  <text class="lbl" x="455" y="210" text-anchor="middle">Human</text>
-  <text class="sub" x="455" y="227" text-anchor="middle">handoff</text>
-</svg>
-              <figcaption>Assistant dialog flow, generalised.</figcaption>
-            </figure>
-          </details>
           <p class="links"><a href="https://github.com/TalYanai/AI_AGENTS">Case study and diagrams on GitHub</a></p>
         </article>
-
-        <article class="case" id="automation-hr" aria-labelledby="a5">
+        <article class="case" aria-labelledby="gymlog">
           <div class="case-head">
-            <h3 id="a5">Power Automate — HR to Active Directory sync</h3>
-            <span class="tag">Power Automate · Active Directory · workplace IT</span>
+            <h3 id="gymlog">GymLog — a workout log that works without a signal</h3>
+            <span class="tag">Offline-first web app · Cloudflare · built with AI coding assistants</span>
           </div>
-          <dl class="facts">
-            <div><dt>Problem</dt><dd>Employee changes were entered in the HR system and again by hand in other systems.</dd></div>
-            <div><dt>What I built</dt><dd>A Power Automate flow that takes each employee update from the HR system and applies it to Active Directory and the internal systems.</dd></div>
-            <div><dt>Result</dt><dd>A few minutes saved on each update and no double entry. This is my own estimate, not a measurement.</dd></div>
-            <div><dt>Status</dt><dd>Still running in the organisation. I no longer have access to the flow, so I cannot show an export; the diagram below is a simplified illustration of the process.</dd></div>
-          </dl>
-          <details class="flow">
-            <summary>Show the flow overview</summary>
-            <figure class="diagram" tabindex="0">
-              <svg viewBox="0 0 520 330" role="img" aria-labelledby="d5t d5d">
-                <title id="d5t">HR to Active Directory sync (illustrative)</title>
-                <desc id="d5d">An employee update in the HR system starts a Power Automate flow, which updates Active Directory and internal systems.</desc>
-                <rect class="box" x="150" y="12" width="220" height="56" rx="6"/><text class="lbl" x="260" y="38" text-anchor="middle">HR system</text><text class="sub" x="260" y="56" text-anchor="middle">employee update</text>
-                <path class="arr" d="M260 68 V110"/>
-                <rect class="box" x="150" y="110" width="220" height="56" rx="6"/><text class="lbl" x="260" y="136" text-anchor="middle">Power Automate flow</text><text class="sub" x="260" y="154" text-anchor="middle">runs on each update</text>
-                <path class="arr" d="M200 166 V220"/><path class="arr" d="M320 166 V220"/>
-                <rect class="store" x="70" y="220" width="200" height="56" rx="6"/><text class="lbl" x="170" y="246" text-anchor="middle">Active Directory</text><text class="sub" x="170" y="264" text-anchor="middle">user record updated</text>
-                <rect class="store" x="290" y="220" width="190" height="56" rx="6"/><text class="lbl" x="385" y="246" text-anchor="middle">Internal systems</text><text class="sub" x="385" y="264" text-anchor="middle">same data, entered once</text>
-                <text class="sub" x="8" y="316">Simplified illustration, not an export of the original flow.</text>
-              </svg>
-              <figcaption>Illustration of the process, not the original flow.</figcaption>
-            </figure>
-          </details>
-        </article>
-
-        <article class="case" aria-labelledby="a4">
-          <div class="case-head">
-            <h3 id="a4">How I structure agents</h3>
-            <span class="tag">patterns seen in my own projects</span>
+          <div class="case-grid">
+            <dl class="facts">
+              <div><dt>Problem</dt><dd>Entries get lost without a signal in the gym, and I wanted my Garmin history and my data in my own hands.</dd></div>
+              <div><dt>What I built</dt><dd>An offline progressive web app with versioned sync, conflict handling, Garmin import and backup with integrity checks.</dd></div>
+              <div><dt>Checks</dt><dd>91 automated tests.</dd></div>
+              <div><dt>Limits</dt><dd>Single user with one shared token, no CI, Hebrew interface.</dd></div>
+            </dl>
           </div>
-          <div class="table-wrap" tabindex="0">
-            <table class="skills compare">
-              <thead><tr><th scope="col">Project</th><th scope="col">Pattern</th><th scope="col">Control and guardrails</th><th scope="col">Evidence</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Personal assistant</th><td>An orchestrator calls four specialised agents (sports, market data, fitness, calendar) and Claude composes one morning brief.</td><td>Chat questions are routed by a keyword list, not by a model.</td><td>Code reviewed</td></tr>
-                <tr><th scope="row">Agent Builder</th><td>An orchestrator and six agents, wired on a visual canvas.</td><td>A Claude classifier returns one word (capped at ten tokens) to choose the agent, with a general fallback.</td><td>Code reviewed</td></tr>
-                <tr><th scope="row">PartyPlanner</th><td>Two single-purpose agents in sequence: a Designer, then a Sender.</td><td>The Sender runs at temperature 0 with two scoped email tools. Validation runs before any model call.</td><td>Workflow export</td></tr>
-                <tr><th scope="row">STI War Room</th><td>Four specialist agents answer the same message in one thread; each then adds at most one reaction to one teammate.</td><td>Each agent gets only its own knowledge and the files addressed to it. The reaction round is capped at one, and the brand book is read-only.</td><td>Checked by hand, live APIs</td></tr>
-                <tr><th scope="row">Community assistant</th><td>Intent-based dialog with structured JSON output for Make to act on.</td><td>One question at a time, no invented data, hard and soft escalation to a person.</td><td>Documented prototype</td></tr>
-                <tr><th scope="row">TYFitness and Moodle MCP</th><td>Tools exposed to a model through MCP.</td><td>Read-only tool allow-lists (three tools for Garmin, eight for Moodle) and token scrubbing.</td><td>Running, live check</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p style="margin-top:16px;max-width:46rem">What these taught me: keep each agent single-purpose, give it only the tools it needs, and move deterministic steps out of the model, as I did with the image step in PartyPlanner. I also learned that routing by keyword is cheap but brittle, which is why Agent Builder uses a classifier.</p>
-          <p class="links"><a href="https://github.com/TalYanai/AI_AGENTS">Agent patterns on GitHub</a></p>
+          <p class="links"><a href="https://github.com/TalYanai/gymlog">Source code on GitHub</a></p>
         </article>
       </div>
     </section>
@@ -686,119 +279,41 @@
     <section id="more" aria-labelledby="more-h">
       <div class="wrap">
         <h2 id="more-h">More projects</h2>
-        <p class="section-intro">Smaller or earlier work, with the status stated plainly.</p>
-        <div class="cards">
-          <article class="card">
-            <span class="tag">Claude skill · scheduled task · reporting</span>
-            <h3>Weekly status report for my team</h3>
-            <p>A fixed-format weekly regional report is produced from the team's own data by a Claude skill and a scheduled task, replacing manual compilation. It gives me a continuous picture of all the instructors I coordinate.</p>
-            <p class="status">In regular use. My manager reads it and I showed the method to peer coordinators. Time saved is my estimate (about two hours a week), not a measurement. Details withheld to protect staff information. <a href="https://github.com/TalYanai/AI_AGENTS/blob/main/product/weekly-status-report-prd.md">Product brief</a></p>
-          </article>
-          <article class="card">
-            <span class="tag">Power Automate · Active Directory · HR</span>
-            <h3>HR to Active Directory sync</h3>
-            <p>A Power Automate flow that carries employee updates from the HR system to Active Directory and internal systems, so each change is entered once. <a href="#automation-hr">Flow overview</a></p>
-            <p class="status">Still running at the company; I no longer have access, so there is no export to show. The overview is a simplified illustration.</p>
-          </article>
-          <article class="card">
-            <span class="tag">Make · Monday.com · FastBots</span>
-            <h3>Workflow automation for a community organisation</h3>
-            <p>I mapped how volunteers were registered and matched to host groups, then built Make scenarios around the organisation's Monday boards. I also prototyped a smart assistant in FastBots.</p>
-            <p class="status">Volunteer client work, partly built. Details withheld to protect participants. <a href="#automation-make">Case study</a></p>
-          </article>
-          <article class="card">
-            <span class="tag">n8n · Claude · Gmail · group project</span>
-            <h3>PartyPlanner automation</h3>
-            <p>A university team project. I built the automation layer: a webhook, a designer agent and a sender agent using Claude Sonnet, and Gmail tools. Teammates built the web front end.</p>
-            <p class="status">Course project, submitted. <a href="#automation-n8n">Workflow details</a></p>
-          </article>
-          <article class="card">
-            <span class="tag">Python · n8n · Claude · PostgreSQL · Power BI</span>
-            <h3>Garmin analytics pipeline</h3>
-            <p>A Garmin CSV exported by hand and sent to a Telegram bot is parsed and normalised by Claude tool use, stored in PostgreSQL and shown in Power BI. Docker Compose, nginx and a deploy script are included.</p>
-            <p class="status">Built and deployed on an Azure VM while I developed it; not running now. <a href="https://github.com/TalYanai/garmin-dashboard">Source</a></p>
-          </article>
-          <article class="card">
-            <span class="tag">Python · Claude API · Telegram</span>
-            <h3>Multi-agent personal assistant</h3>
-            <p>An orchestrator calls specialised agents for finance, sports, fitness, calendar and email, and sends a morning brief. Routing between agents is a keyword list, not a model decision.</p>
-            <p class="status">Ran on Railway for a period; not running now. <a href="https://github.com/TalYanai/personal-assistant">Source</a></p>
-          </article>
-          <article class="card">
-            <span class="tag">React · Vite · FastAPI · Claude API</span>
-            <h3>Agent Builder</h3>
-            <p>A visual canvas for wiring an orchestrator and six agents, with a Claude classifier that routes requests. A prototype: the browser panel keeps an API key in local storage, which I would not ship.</p>
-            <p class="status">Prototype, runs locally.</p>
-          </article>
-          <article class="card">
-            <span class="tag">Azure · ARM templates</span>
-            <h3>Azure virtual network deployment</h3>
-            <p>ARM templates for a virtual network, plus a second template for peering and a route table.</p>
-            <p class="status">Exercise. <a href="https://github.com/TalYanai/Azure-VNet-Deployment">Source</a></p>
-          </article>
-          <article class="card">
-            <span class="tag">SQL Server · SQL · ERD · group project</span>
-            <h3>Databases course project</h3>
-            <p>Process description, flowchart and ERD for the purchase flow of an online retailer, with SQL work on Microsoft SQL Server.</p>
-            <p class="status">In progress, team of students.</p>
-          </article>
-        </div>
+        <ul class="more">
+          <li><strong><a href="https://github.com/TalYanai/n8n">Party Planner</a></strong> — two-agent invitation workflow in n8n for a course group project (grade 100); I built the automation layer.</li>
+          <li><strong>E-commerce database design</strong> — process flowchart, ERD and SQL Server database for a retailer's purchase flow; part A graded 97, part B in progress.</li>
+          <li><strong>HR to Active Directory sync</strong> — Power Automate flow at Plasson that replaced a manual update of several minutes.</li>
+          <li><strong><a href="https://github.com/TalYanai/AI_AGENTS/blob/main/product/weekly-status-report-prd.md">Weekly status report</a></strong> — a Claude skill with a fixed template for my team; by my estimate it saves about two hours a week.</li>
+          <li><strong><a href="https://github.com/TalYanai/garmin-dashboard">Garmin analytics pipeline</a></strong> — CSV to Claude tool use, PostgreSQL and Power BI; not running now.</li>
+          <li><strong>TYFitness</strong> — private training dashboard that recomputes its key figures before publishing.</li>
+          <li><strong><a href="https://github.com/TalYanai/personal-assistant">Personal assistant</a></strong> — Python agents with a Telegram bot and a morning brief; not running now.</li>
+        </ul>
       </div>
     </section>
 
     <section id="experience" aria-labelledby="exp-h">
       <div class="wrap">
         <h2 id="exp-h">Experience and education</h2>
-        <div class="timeline" style="margin-top:28px">
+        <div class="timeline">
           <div class="job">
-            <div class="when">Jul 2026 – present</div>
-            <div>
-              <h3>Southern Region Coordinator, team lead · Yahav</h3>
-              <ul>
-                <li>Guide and mentor a team of 12 instructors working in partner frameworks across the south.</li>
-                <li>Coordinate schedules and commitments with partner institutions and track regional activity.</li>
-                <li>Automated the weekly status report for my team (a Claude skill plus a scheduled task). By my estimate it saves about two hours a week and half an hour a day, and keeps me informed about everyone on the team. My manager reads it, and I presented the method to peer coordinators.</li>
-              </ul>
-            </div>
+            <p class="when">Jul 2026 – present</p>
+            <div><h3>Southern Region Coordinator, team lead · Yahav (part-time)</h3><p>Guide and mentor a team of 12 instructors and track commitments to partner frameworks. Automated the weekly team status report.</p></div>
           </div>
           <div class="job">
-            <div class="when">Jun 2025 – present</div>
-            <div>
-              <h3>IT Specialist and Help Desk · Plasson Ltd</h3>
-              <ul>
-                <li>User support across hardware, software and networks, handling most tickets without escalation.</li>
-                <li>Monitoring of systems and networks; installing and configuring equipment and software.</li>
-                <li>Built a Power Automate flow that syncs employee updates from the HR system to Active Directory and internal systems, removing double entry and saving a few minutes on each update. It is still running in the organisation; I no longer have access to it.</li>
-              </ul>
-            </div>
+            <p class="when">Jun 2025 – present<br>university breaks</p>
+            <div><h3>IT Specialist and Help Desk · Plasson Ltd</h3><p>User support and system monitoring; built the HR to Active Directory flow.</p></div>
           </div>
           <div class="job">
-            <div class="when">2023 – present</div>
-            <div>
-              <h3>Reserve operations officer (Captain) · Israel Defense Forces</h3>
-              <ul><li>Planning and running complex battalion-level operations for about 450 people: operational planning, logistics and ongoing synchronisation.</li></ul>
-            </div>
+            <p class="when">2023 – present</p>
+            <div><h3>Reserve operations officer (Captain) · IDF</h3><p>Planning and running complex operations.</p></div>
           </div>
           <div class="job">
-            <div class="when">2018 – 2023</div>
-            <div>
-              <h3>Combat officer (regular service) · Israel Defense Forces</h3>
-              <ul><li>Led teams, coordinated stakeholders and delivered under pressure; wrote procedures adopted by the unit.</li></ul>
-            </div>
+            <p class="when">Nov 2018 – Jun 2023</p>
+            <div><h3>Combat officer, regular service · IDF</h3><p>Led teams of up to 30, delivered 200+ briefings and training sessions, and wrote procedures the unit adopted.</p></div>
           </div>
           <div class="job">
-            <div class="when">2025 – 2028 (expected)</div>
-            <div>
-              <h3>B.A. Information Systems Management · Ben-Gurion University</h3>
-              <p>GPA 90. Databases, algorithms, Java and object-oriented programming, information systems infrastructure.</p>
-            </div>
-          </div>
-          <div class="job">
-            <div class="when">Certifications</div>
-            <div>
-              <h3>Microsoft Azure Administrator (AZ-104) · LPI Linux Essentials (010-160)</h3>
-              <p>Also a 500+ hour cybersecurity implementation course at KernliOS (networking, Linux, Windows Server, Azure).</p>
-            </div>
+            <p class="when">2025 – 2028 (expected)</p>
+            <div><h3>B.A. Information Systems Management · Ben-Gurion University</h3><p>GPA 90. AZ-104 Azure Administrator, LPI 010-160 Linux Essentials, and a 500+ hour cybersecurity implementation course (KernliOS).</p></div>
           </div>
         </div>
       </div>
@@ -806,28 +321,22 @@
 
     <section id="skills" aria-labelledby="skills-h">
       <div class="wrap">
-        <h2 id="skills-h">Skills, and where I used them</h2>
-        <table class="skills" style="margin-top:20px">
-          <tbody>
-            <tr><th scope="row">Product and process</th><td>Problem definition, process mapping, specifications and acceptance checks, prioritisation, stakeholder coordination. <span class="seen">Seen in the community-organisation automation, PartyPlanner and my own tools.</span></td></tr>
-            <tr><th scope="row">AI assistants and agents</th><td>Claude API and tool use, Model Context Protocol, multi-agent design with scoped knowledge, tools and escalation rules, RAG, Claude Code. <span class="seen">Seen in the Moodle assistant, STI War Room, the community assistant and the agent patterns above.</span></td></tr>
-            <tr><th scope="row">Automation</th><td>n8n, Make, webhooks, Monday.com, FastBots. <span class="seen">Seen in PartyPlanner and the community-organisation work.</span></td></tr>
-            <tr><th scope="row">Data</th><td>SQL (SQL Server, PostgreSQL), ERD design, Power BI and DAX. <span class="seen">Seen in the databases course and the Garmin pipeline.</span></td></tr>
-            <tr><th scope="row">Building and checking</th><td>AI coding assistants, Git and GitHub, automated tests and data checks; Java from university coursework. <span class="seen">Seen in TYFitness and GymLog.</span></td></tr>
-            <tr><th scope="row">Systems basics</th><td>Azure Administrator (AZ-104), Linux Essentials, Cloudflare and Docker through my projects.</td></tr>
-            <tr><th scope="row">Languages spoken</th><td>Hebrew (native), English (fluent).</td></tr>
-          </tbody>
-        </table>
+        <h2 id="skills-h">Skills</h2>
+        <table class="skills"><tbody>
+          <tr><th scope="row">Data</th><td>SQL (SQL Server, PostgreSQL), Power BI, DAX, ERD design, data checks and validation</td></tr>
+          <tr><th scope="row">Product and project</th><td>Problem definition, process mapping, specifications and acceptance checks, product briefs, prioritisation, stakeholder management</td></tr>
+          <tr><th scope="row">AI and automation</th><td>Claude API and tool use, Model Context Protocol, agent design, n8n, Make, Power Automate, Claude Code</td></tr>
+          <tr><th scope="row">Technical</th><td>Git, Java (coursework), Azure and Linux basics</td></tr>
+          <tr><th scope="row">Languages</th><td>Hebrew (native), English (fluent)</td></tr>
+        </tbody></table>
       </div>
     </section>
 
     <section id="contact" aria-labelledby="contact-h">
       <div class="wrap">
         <h2 id="contact-h">Contact</h2>
-        <p class="section-intro">The fastest way to reach me is email.</p>
         <p><a href="mailto:talyanai012@gmail.com">talyanai012@gmail.com</a></p>
-        <p class="links"><a href="https://www.linkedin.com/in/tal-yanai">LinkedIn</a> <a href="https://github.com/TalYanai">GitHub</a></p>
-        <p class="links"><a href="Tal_Yanai_CV.pdf">CV (PDF, one page)</a></p>
+        <p class="links"><a href="https://www.linkedin.com/in/tal-yanai">LinkedIn</a> <a href="https://github.com/TalYanai">GitHub</a> <a href="Tal_Yanai_CV.pdf">CV (PDF)</a></p>
       </div>
     </section>
   </main>
