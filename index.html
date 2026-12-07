@@ -165,6 +165,9 @@
     .shots img { height: auto; }
     ul.more { padding-left: 20px; max-width: 52rem; }
     ul.more li + li { margin-top: 10px; }
+      figure.video { margin-top: 24px; max-width: 760px; }
+    figure.video video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+    figure.video figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
   </style>
 </head>
 <body>
@@ -221,6 +224,8 @@
           <div class="shots">
             <figure><a href="screenshots/moodle_assignments.png"><img src="screenshots/moodle_assignments.png" width="1200" height="759" loading="lazy" alt="Assignments grouped by course, each with its Moodle submission status."></a><figcaption>Assignments with real submission status.</figcaption></figure>
             <figure><a href="screenshots/moodle_gantt.png"><img src="screenshots/moodle_gantt.png" width="1200" height="759" loading="lazy" alt="Semester Gantt chart with one row per course."></a><figcaption>Semester Gantt against the academic calendar.</figcaption></figure>
+            <figure><a href="screenshots/moodle_recordings.png"><img src="screenshots/moodle_recordings.png" width="1200" height="759" loading="lazy" alt="Recordings per course, split into lectures and tutorials, with the next one to watch."></a><figcaption>Recordings, split into lectures and tutorials.</figcaption></figure>
+            <figure><a href="screenshots/moodle_agent.png"><img src="screenshots/moodle_agent.png" width="1200" height="759" loading="lazy" alt="Study agent options: file summary, practice questions, explanation and exam review plan."></a><figcaption>Study agent that works from course files only.</figcaption></figure>
           </div>
           <p class="shots-note">Screenshots use made-up demo data. The interface is in Hebrew.</p>
           <p class="links"><a href="https://github.com/TalYanai/bgu-moodle-mcp">Source code on GitHub</a></p>
@@ -239,6 +244,10 @@
               <div><dt>Limits</dt><dd>FYND is still in design. War Room is single-user, local and has no automated tests.</dd></div>
             </dl>
           </div>
+          <figure class="video">
+            <video controls muted playsinline preload="none" poster="media/fynd-concept-poster.jpg" width="1280" height="720" aria-label="FYND concept video, 60 seconds, no sound"><source src="media/fynd-concept.mp4" type="video/mp4"></video>
+            <figcaption>FYND team concept video (60 seconds, Hebrew, no sound): a mock-up of the intended experience with fictional users, not a working product.</figcaption>
+          </figure>
           <div class="shots">
             <figure><a href="screenshots/war_room.png"><img src="screenshots/war_room.png" loading="lazy" alt="War Room: a meeting-room screen with four agents around a table."></a><figcaption>War Room: four agents, one thread.</figcaption></figure>
           </div>
