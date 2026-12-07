@@ -98,6 +98,7 @@
     dl.facts { display: grid; gap: 12px; }
     dl.facts dt { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
     dl.facts dd { margin-top: 2px; }
+    dl.facts dd ul { margin: 4px 0 4px 1.2em; }
     figure.diagram { background: var(--panel); border: 1px solid var(--rule); padding: 16px; }
     figure.diagram figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
     svg { display: block; width: 100%; height: auto; }
@@ -106,6 +107,12 @@
     svg .lbl  { fill: var(--ink); font: 600 14px var(--sans); }
     svg .sub  { fill: var(--muted); font: 13px var(--sans); }
     svg .arr  { stroke: var(--ink); stroke-width: 1.4; fill: none; marker-end: url(#head); }
+
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; margin-top: 24px; max-width: 980px; }
+    .shots figure { border: 1px solid var(--rule); background: #fff; }
+    .shots img { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--rule); }
+    .shots figcaption { font-size: 14px; color: var(--muted); padding: 8px 10px; }
+    .shots-note { font-size: 14px; color: var(--muted); margin-top: 8px; }
 
     .links { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 16px; }
 
@@ -191,16 +198,16 @@
         <!-- Case 3 -->
         <article class="case" aria-labelledby="c3">
           <div class="case-head">
-            <h3 id="c3">An AI assistant that can read my university data, and nothing else</h3>
-            <span class="tag">Applied AI · Model Context Protocol · Claude Code</span>
+            <h3 id="c3">A study app and an AI assistant over my university's Moodle</h3>
+            <span class="tag">Applied AI · Model Context Protocol · Python desktop app</span>
           </div>
           <div class="case-grid">
             <dl class="facts">
-              <div><dt>Problem</dt><dd>Deadlines, forum posts and grades are spread across many course pages, and I wanted an assistant that can read them without being able to change anything.</dd></div>
-              <div><dt>What I built</dt><dd>A local MCP server over the Moodle web-services API with eight read-only tools: courses, deadlines, assignments, grades, course contents, forum discussions, submission status and file download. It is registered in Claude Code and feeds a study-planning workflow and scheduled status checks.</dd></div>
-              <div><dt>Safeguards</dt><dd>The access token sits in Windows Credential Manager, is removed from any output, and logging is silenced because download links carry it. Requests are throttled and every ID is validated. No browser automation or stored cookies.</dd></div>
-              <div><dt>Evidence</dt><dd>A live call listed my courses from the running server.</dd></div>
-              <div><dt>Limits</dt><dd>A personal tool that runs locally, not packaged, with no automated tests, and tied to a token that the university can reset.</dd></div>
+              <div><dt>Problem</dt><dd>Deadlines, quizzes, recordings and announcements are spread across many course pages, Moodle does not show which submissions are really complete, and after reserve duty it is hard to see what I missed. I wanted one place to see it all, and an assistant that can read it without being able to change anything.</dd></div>
+              <div><dt>What I built</dt><dd>A local MCP server over the Moodle web-services API with eight read-only tools, registered in Claude Code. On the same read layer, BGU Manager, a Hebrew desktop app. It shows:<ul><li>what is due and what changed since my last visit;</li><li>real submission status;</li><li>a semester Gantt;</li><li>recordings;</li><li>exams and my timetable;</li><li>make-up work after reserve duty.</li></ul>A study agent writes summaries and practice questions from the course files only. A per-user installer packages it for another student, with in-app sign-in and Windows deadline reminders.</dd></div>
+              <div><dt>Safeguards</dt><dd>A closed allowlist of 12 Moodle read functions. The access token sits in Windows Credential Manager and is kept out of the interface, any output and the logs. The one write path, assignment submission, is off by default. When it is on, each submission asks for confirmation in a native Windows dialog. The edition for other students leaves submission out entirely.</dd></div>
+              <div><dt>Evidence</dt><dd>I use it for my own courses this semester, and 49 offline tests cover the safety rules and the data handling.</dd></div>
+              <div><dt>Limits</dt><dd>Windows only and written for my university's Moodle. It depends on a token the university can reset. The recordings list depends on parsing a Moodle page. No CI.</dd></div>
             </dl>
             <figure class="diagram" tabindex="0">
               <svg viewBox="0 0 520 250" role="img" aria-labelledby="d3t d3d">
@@ -217,6 +224,13 @@
               <figcaption>Scoped, read-only tool surface with secret hygiene.</figcaption>
             </figure>
           </div>
+          <div class="shots">
+            <figure><a href="screenshots/moodle_home.png"><img src="screenshots/moodle_home.png" width="1200" height="759" loading="lazy" alt="BGU Manager home screen: late items that can still be submitted, what is due in the next three days, and today's classes."></a><figcaption>Home: what is late, what is due soon, today's classes.</figcaption></figure>
+            <figure><a href="screenshots/moodle_assignments.png"><img src="screenshots/moodle_assignments.png" width="1200" height="759" loading="lazy" alt="Assignments grouped by course, each with its Moodle submission status and an open-in-Moodle button."></a><figcaption>Assignments with real submission status.</figcaption></figure>
+            <figure><a href="screenshots/moodle_gantt.png"><img src="screenshots/moodle_gantt.png" width="1200" height="759" loading="lazy" alt="Semester Gantt chart with one row per course, showing assignments, quizzes and exams against the academic calendar."></a><figcaption>Semester Gantt against the academic calendar.</figcaption></figure>
+            <figure><a href="screenshots/moodle_agent.png"><img src="screenshots/moodle_agent.png" width="1200" height="759" loading="lazy" alt="Study agent screen with options for a file summary, practice questions, a topic explanation and an exam review plan."></a><figcaption>Study agent that works from course files only.</figcaption></figure>
+          </div>
+          <p class="shots-note">Screenshots use made-up demo data, not my real courses or grades. The interface is in Hebrew.</p>
           <p class="links"><a href="https://github.com/TalYanai/bgu-moodle-mcp">Source code on GitHub</a></p>
         </article>
         <!-- Case 1 -->
