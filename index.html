@@ -351,7 +351,29 @@
   </main>
 
   <footer>
-    <div class="wrap">© 2026 Tal Yanai · Be'er Sheva, Israel</div>
+    <div class="wrap">© 2026 Tal Yanai · Be'er Sheva, Israel · Visits and clicks are counted with GoatCounter, without cookies.</div>
   </footer>
+  <script data-goatcounter="https://talyanai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <script>
+    // Anonymous event counts: CV downloads, video plays, outgoing links.
+    (function () {
+      function track(name) {
+        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var h = a.getAttribute('href');
+        if (h === 'Tal_Yanai_CV.pdf') track('cv-download');
+        else if (h.indexOf('https://github.com/') === 0) track('github: ' + h.replace('https://github.com/', ''));
+        else if (h.indexOf('linkedin.com') > -1) track('linkedin');
+        else if (h.indexOf('mailto:') === 0) track('email');
+      });
+      document.querySelectorAll('video').forEach(function (v) {
+        var name = v.querySelector('source').getAttribute('src').replace('media/', '').replace('.mp4', '');
+        v.addEventListener('play', function () { track('video: ' + name); }, { once: true });
+      });
+    })();
+  </script>
 </body>
 </html>
