@@ -356,10 +356,46 @@
   <script data-goatcounter="https://talyanai.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script>
     // Anonymous event counts: CV downloads, video plays, outgoing links.
+    // Submission code: a link like ?ref=a01 marks a visit from one specific recipient.
+    // Only a code matching ^a[0-9]{2,3}$ is accepted (kept in sessionStorage, no cookies); anything else is ignored.
     (function () {
-      function track(name) {
-        if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true });
+      var REF_RE = /^a[0-9]{2,3}$/;
+      var ref = null;
+      try {
+        var q = new URLSearchParams(location.search).get('ref');
+        if (q !== null && REF_RE.test(q)) {
+          ref = q;
+          try { sessionStorage.setItem('ref', q); } catch (e) {}
+        } else {
+          try { var s = sessionStorage.getItem('ref'); if (s !== null && REF_RE.test(s)) ref = s; } catch (e) {}
+        }
+      } catch (e) {}
+
+      // count.js is loaded async: queue events until it is ready.
+      var queue = [];
+      function ready() { return !!(window.goatcounter && window.goatcounter.count); }
+      function flush() {
+        while (queue.length && ready()) {
+          var name = queue.shift();
+          try { window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) {}
+        }
       }
+      function send(name) { queue.push(name); flush(); }
+      function track(name) {
+        send(name);
+        if (ref) send('ref:' + ref + ' | ' + name);
+      }
+      var gcScript = document.querySelector('script[data-goatcounter]');
+      if (gcScript) gcScript.addEventListener('load', flush);
+      var tries = 0;
+      var timer = setInterval(function () { flush(); if ((ready() && !queue.length) || ++tries > 40) clearInterval(timer); }, 250);
+
+      if (ref) {
+        var already = false;
+        try { already = sessionStorage.getItem('ref_visit') === ref; sessionStorage.setItem('ref_visit', ref); } catch (e) {}
+        if (!already) send('ref:' + ref + ' | visit');
+      }
+
       document.addEventListener('click', function (e) {
         var a = e.target.closest && e.target.closest('a[href]');
         if (!a) return;
