@@ -168,6 +168,7 @@
       figure.video { margin-top: 24px; max-width: 760px; }
     figure.video video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
     figure.video figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+      .shots.one { display: block; max-width: 760px; }
   </style>
 </head>
 <body>
@@ -266,8 +267,12 @@
             <dl class="facts">
               <div><dt>Problem</dt><dd>Sign-ups, duplicate checks and reminders were handled by hand on top of the organisation's boards.</dd></div>
               <div><dt>What I built</dt><dd>Seven Make scenarios (147 modules) from a six-scenario specification, and a chat-assistant prototype with intents, one question at a time and escalation to a person.</dd></div>
-              <div><dt>Limits</dt><dd>Two specified scenarios were not built, and I have no production usage data.</dd></div>
+              <div><dt>In use</dt><dd>The sign-up scenario below was active and ran on 10 days between 9 November and 8 December 2026.</dd></div>
+              <div><dt>Limits</dt><dd>Two specified scenarios were not built, and I have not measured the effect, such as time saved.</dd></div>
             </dl>
+          </div>
+          <div class="shots one">
+            <figure><a href="screenshots/make_signup.png"><img src="screenshots/make_signup.png" width="1400" height="1101" loading="lazy" alt="Make scenario: web form, sheet, duplicate check against the CRM, phone parsing, then a branch for existing or new leads with success and failure status."></a><figcaption>One of the Make scenarios: form, log, duplicate check, then create the record and write back its status. Client name changed.</figcaption></figure>
           </div>
           <p class="links"><a href="https://github.com/TalYanai/AI_AGENTS">Case study and diagrams on GitHub</a></p>
         </article>
